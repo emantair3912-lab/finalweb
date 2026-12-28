@@ -72,3 +72,5 @@ power-shift-consumption/
 ## 5. Demo Accounts (Auto-Seeded in MongoDB)
 - **Customer**: `user@powershift.demo` / `User123!`
 - **Administrator**: `admin@powershift.demo` / `Admin123!`
+
+  DEPLOYED LINK :https://sparkly-cheesecake-d91583.netlify.app/
