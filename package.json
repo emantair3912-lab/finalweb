@@ -4,10 +4,12 @@
   "description": "PowerShift Electricity Consumption Management System - Node.js, Express.js & MongoDB (Mongoose)",
   "main": "server.js",
   "scripts": {
-    "start": "node --env-file=.env server.js"
+    "start": "node server.js"
   },
   "dependencies": {
+    "dotenv": "^18.0.10",
     "express": "^4.21.2",
-    "mongoose": "^8.9.5"
+    "mongoose": "^8.9.5",
+    "serverless-http": "^4.0.0"
   }
 }
