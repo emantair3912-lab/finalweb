@@ -1,0 +1,14 @@
+{
+  "name": "powershift-consumption",
+  "version": "2.0.0",
+  "description": "PowerShift Electricity Consumption Management System - Node.js, Express.js & MongoDB (Mongoose)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file=.env server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  }
+}
+

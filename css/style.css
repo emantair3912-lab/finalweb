@@ -1,0 +1,250 @@
+/* ==========================================================================
+   POWERSHIFT CONSUMPTION MANAGEMENT SYSTEM
+   Clean, Unified Stylesheet (Bootstrap 5 + Custom Brand Theme)
+   Palette: Navy (#12304A) | Energy Green (#20A464) | Electric Yellow (#F4C542)
+   ========================================================================== */
+
+:root {
+  --ps-navy: #12304A;
+  --ps-navy-dark: #0B1F31;
+  --ps-green: #20A464;
+  --ps-green-light: #E8F7F0;
+  --ps-yellow: #F4C542;
+  --ps-bg: #F4F7FA;
+  --ps-text: #263445;
+  --ps-muted: #64748B;
+  --ps-border: #E2E8F0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--ps-bg);
+  color: var(--ps-text);
+  min-height: 100vh;
+}
+
+/* Brand Buttons */
+.btn-navy {
+  background-color: var(--ps-navy);
+  border-color: var(--ps-navy);
+  color: #fff;
+  font-weight: 600;
+}
+.btn-navy:hover { background-color: var(--ps-navy-dark); border-color: var(--ps-navy-dark); color: #fff; }
+
+.btn-energy {
+  background-color: var(--ps-green);
+  border-color: var(--ps-green);
+  color: #fff;
+  font-weight: 600;
+}
+.btn-energy:hover { background-color: #188851; border-color: #188851; color: #fff; }
+
+.btn-accent {
+  background-color: var(--ps-yellow);
+  border-color: var(--ps-yellow);
+  color: var(--ps-navy);
+  font-weight: 700;
+}
+.btn-accent:hover { background-color: #dfb132; color: var(--ps-navy); }
+
+/* Navbar & Brand Icon */
+.navbar-ps {
+  background: #fff;
+  border-bottom: 1px solid var(--ps-border);
+  box-shadow: 0 2px 6px rgba(18, 48, 74, 0.05);
+}
+
+.brand-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--ps-navy);
+  color: var(--ps-yellow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+/* Cards & KPI Styling */
+.ps-card {
+  background: #fff;
+  border: 1px solid var(--ps-border);
+  border-radius: 14px;
+  padding: 1.35rem;
+  box-shadow: 0 2px 8px rgba(18, 48, 74, 0.04);
+}
+
+.kpi-card {
+  background: #fff;
+  border: 1px solid var(--ps-border);
+  border-left: 4px solid var(--ps-navy);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 2px 6px rgba(18, 48, 74, 0.04);
+}
+.kpi-card.kpi-green { border-left-color: var(--ps-green); }
+.kpi-card.kpi-yellow { border-left-color: var(--ps-yellow); }
+.kpi-card.kpi-red { border-left-color: #DC3545; }
+
+.kpi-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--ps-muted);
+}
+
+.kpi-value {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--ps-navy);
+}
+
+/* Estimator Section */
+.estimator-panel {
+  background: linear-gradient(135deg, var(--ps-navy) 0%, #1B466B 100%);
+  color: #fff;
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: 0 15px 30px rgba(18, 48, 74, 0.18);
+}
+
+.estimator-result-box {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+
+/* Status Badges */
+.status-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  display: inline-block;
+}
+.status-paid { background: var(--ps-green-light); color: var(--ps-green); }
+.status-unpaid { background: #FEF3C7; color: #B45309; }
+.status-overdue { background: #FEE2E2; color: #DC3545; }
+.status-pending { background: #E0F2FE; color: #0369A1; }
+
+/* Dashboard Sidebar Layout */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-sidebar {
+  width: 250px;
+  background: linear-gradient(180deg, var(--ps-navy) 0%, var(--ps-navy-dark) 100%);
+  color: #fff;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1040;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease;
+}
+
+.app-sidebar.admin-theme {
+  background: linear-gradient(180deg, #091927 0%, var(--ps-navy) 100%);
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.25rem;
+  color: #CBD5E1;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border-radius: 10px;
+  transition: all 0.2s;
+}
+.sidebar-link:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.sidebar-link.active { background: var(--ps-green); color: #fff; }
+.admin-theme .sidebar-link.active { background: var(--ps-yellow); color: var(--ps-navy); }
+
+.app-main {
+  margin-left: 250px;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--ps-border);
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+/* Payment Method Selector Cards */
+.pay-method-card {
+  cursor: pointer;
+  border: 2px solid var(--ps-border);
+  border-radius: 10px;
+  padding: 0.75rem;
+  text-align: center;
+  transition: all 0.2s;
+}
+.pay-method-card:hover { border-color: var(--ps-green); }
+.pay-method-card.selected {
+  border-color: var(--ps-navy);
+  background-color: #EDF2F7;
+}
+
+/* Chart container */
+.chart-box { position: relative; height: 270px; width: 100%; }
+
+/* Toast Notification */
+#toastBox {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Mobile Responsive Sidebar */
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 48, 74, 0.45);
+  z-index: 1035;
+}
+
+@media (max-width: 991.98px) {
+  .app-sidebar { transform: translateX(-100%); }
+  .app-sidebar.show { transform: translateX(0); }
+  .sidebar-backdrop.show { display: block; }
+  .app-main { margin-left: 0; }
+}
+
+/* Print Stylesheet for Bills & Receipts */
+@media print {
+  .no-print, .app-sidebar, .app-topbar, #toastBox, .modal-footer, .btn-close {
+    display: none !important;
+  }
+  .app-main { margin-left: 0 !important; }
+  body { background: #fff !important; }
+  .modal { position: static !important; display: block !important; overflow: visible !important; }
+  .modal-dialog { max-width: 100% !important; margin: 0 !important; }
+  .modal-content { border: none !important; box-shadow: none !important; }
+}

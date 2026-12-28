@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Console | PowerShift ⚡</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Admin Sidebar -->
+    <aside class="app-sidebar admin-theme p-3" id="appSidebar">
+      <a href="admin.html" class="d-flex align-items-center gap-2 text-white text-decoration-none fw-bold fs-5 pb-3 mb-3 border-bottom border-white border-opacity-10">
+        <span class="brand-badge"><i class="bi bi-shield-lock-fill"></i></span>
+        <div>
+          <div>PowerShift</div>
+          <span class="badge bg-warning text-dark" style="font-size:0.65rem;">ADMIN CONSOLE</span>
+        </div>
+      </a>
+      <nav class="flex-grow-1">
+        <a href="admin.html" class="sidebar-link active"><i class="bi bi-grid-1x2"></i> Grid Operations</a>
+        <a href="index.html" class="sidebar-link"><i class="bi bi-globe"></i> Public Website</a>
+        <button class="sidebar-link w-100 text-start border-0 bg-transparent text-danger mt-2" id="resetDataBtn">
+          <i class="bi bi-arrow-counterclockwise text-danger"></i> Reset Demo Data
+        </button>
+      </nav>
+      <div class="pt-3 border-top border-white border-opacity-10 d-flex align-items-center gap-2">
+        <div class="rounded-circle bg-warning text-dark fw-bold d-flex align-items-center justify-content-center" style="width:36px;height:36px;" id="userAvatarDisplay">A</div>
+        <div class="flex-grow-1 overflow-hidden">
+          <div class="fw-bold small text-truncate" id="userNameDisplay">Administrator</div>
+          <div class="text-white-50" style="font-size:0.72rem;" id="userIdDisplay">ADMIN-001</div>
+        </div>
+        <button class="btn btn-link text-white-50 p-0 logout-trigger" title="Sign Out"><i class="bi bi-box-arrow-right fs-5"></i></button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary btn-sm d-lg-none" id="sidebarToggle"><i class="bi bi-list"></i></button>
+          <h5 class="fw-bold mb-0" style="color: var(--ps-navy);">Administrator Grid &amp; Billing Console</h5>
+        </div>
+        <button class="btn btn-outline-danger btn-sm logout-trigger"><i class="bi bi-box-arrow-right"></i> Sign Out</button>
+      </header>
+
+      <main class="p-4">
+        <!-- 4 KPIs + Revenue Chart -->
+        <div class="row g-3 mb-4">
+          <div class="col-lg-8">
+            <div class="row g-3">
+              <div class="col-sm-6"><div class="kpi-card"><div class="kpi-label">Registered Customers</div><div class="kpi-value" id="admCustomers">0</div></div></div>
+              <div class="col-sm-6"><div class="kpi-card kpi-green"><div class="kpi-label">Total Collected</div><div class="kpi-value text-success" id="admCollected">₨ 0.00</div></div></div>
+              <div class="col-sm-6"><div class="kpi-card kpi-red"><div class="kpi-label">Outstanding Balance</div><div class="kpi-value text-danger" id="admOutstanding">₨ 0.00</div></div></div>
+              <div class="col-sm-6"><div class="kpi-card kpi-yellow"><div class="kpi-label">Total Power Logged</div><div class="kpi-value" id="admUnits">0 kWh</div></div></div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="ps-card h-100">
+              <h6 class="fw-bold mb-2">Collection Status Breakdown</h6>
+              <div style="height: 170px;"><canvas id="adminRevenueChart"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabbed Admin Management -->
+        <div class="ps-card">
+          <ul class="nav nav-tabs mb-3 fw-semibold" id="adminTabs">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabCustomers">Customers</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabBills">Bills</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabPayments">Payments</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabUsage">Meter Readings</button></li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- Customers Tab -->
+            <div class="tab-pane fade show active" id="tabCustomers">
+              <div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
+                <input type="text" id="searchCust" class="form-control form-control-sm" style="width:240px;" placeholder="Search customer name or ID...">
+                <button class="btn btn-navy btn-sm" data-bs-toggle="modal" data-bs-target="#addCustomerModal"><i class="bi bi-person-plus"></i> Add Customer</button>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light"><tr><th>Customer ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Meter</th><th class="text-end">Actions</th></tr></thead>
+                  <tbody id="admCustBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Bills Tab -->
+            <div class="tab-pane fade" id="tabBills">
+              <div class="d-flex justify-content-end mb-3">
+                <button class="btn btn-navy btn-sm" data-bs-toggle="modal" data-bs-target="#createBillModal"><i class="bi bi-plus-circle"></i> Generate Bill</button>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light"><tr><th>Bill ID</th><th>Customer</th><th>Month</th><th>Units</th><th>Total</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+                  <tbody id="admBillsBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Payments Tab -->
+            <div class="tab-pane fade" id="tabPayments">
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light"><tr><th>Txn ID</th><th>Customer</th><th>Bill ID</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead>
+                  <tbody id="admPaymentsBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Consumption Tab -->
+            <div class="tab-pane fade" id="tabUsage">
+              <div class="d-flex justify-content-end mb-3">
+                <button class="btn btn-navy btn-sm" data-bs-toggle="modal" data-bs-target="#adminReadingModal"><i class="bi bi-speedometer"></i> Log Meter Reading</button>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light"><tr><th>Record ID</th><th>Customer ID</th><th>Month</th><th>Units</th><th>Est. Bill</th><th>Date</th></tr></thead>
+                  <tbody id="admUsageBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modals: Add Customer, Edit Customer, Create Bill, Log Reading -->
+  <div class="modal fade" id="addCustomerModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><h6 class="modal-title fw-bold">Add Demo Customer</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <form id="addCustomerForm"><div class="modal-body">
+        <div class="mb-2"><label class="form-label small fw-semibold">Full Name *</label><input type="text" id="newCustName" class="form-control" required></div>
+        <div class="mb-2"><label class="form-label small fw-semibold">Email *</label><input type="email" id="newCustEmail" class="form-control" required></div>
+        <div class="mb-2"><label class="form-label small fw-semibold">Phone</label><input type="text" id="newCustPhone" class="form-control" placeholder="+92 300 0000000"></div>
+      </div><div class="modal-footer"><button type="submit" class="btn btn-navy btn-sm">Save Customer</button></div></form>
+    </div></div>
+  </div>
+
+  <div class="modal fade" id="editCustomerModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><h6 class="modal-title fw-bold">Edit Customer</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <form id="editCustomerForm"><input type="hidden" id="editCustId"><div class="modal-body">
+        <div class="mb-2"><label class="form-label small fw-semibold">Full Name *</label><input type="text" id="editCustName" class="form-control" required></div>
+        <div class="mb-2"><label class="form-label small fw-semibold">Phone</label><input type="text" id="editCustPhone" class="form-control"></div>
+        <div class="mb-2"><label class="form-label small fw-semibold">Address</label><input type="text" id="editCustAddress" class="form-control"></div>
+      </div><div class="modal-footer"><button type="submit" class="btn btn-navy btn-sm">Update</button></div></form>
+    </div></div>
+  </div>
+
+  <div class="modal fade" id="createBillModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><h6 class="modal-title fw-bold">Generate New Bill</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <form id="createBillForm"><div class="modal-body">
+        <div class="mb-2"><label class="form-label small fw-semibold">Customer *</label><select id="billCustSelect" class="form-select"></select></div>
+        <div class="mb-2"><label class="form-label small fw-semibold">Billing Month *</label><input type="text" id="billMonthInput" class="form-control" placeholder="November 2026" required></div>
+        <div class="mb-2"><label class="form-label small fw-semibold">Units (kWh) *</label><input type="number" id="billUnitsInput" class="form-control" min="1" required></div>
+        <div class="mb-2"><label class="form-label small fw-semibold">Due Date *</label><input type="date" id="billDueInput" class="form-control" required></div>
+        <div class="p-2 bg-light rounded border small d-flex justify-content-between"><span>Calculated Total:</span><strong id="admBillPreview" class="text-success">₨ 0.00</strong></div>
+      </div><div class="modal-footer"><button type="submit" class="btn btn-navy btn-sm">Issue Bill</button></div></form>
+    </div></div>
+  </div>
+
+  <div class="modal fade" id="adminReadingModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><h6 class="modal-title fw-bold">Log Meter Reading</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <form id="adminReadingForm"><div class="modal-body">
+        <div class="mb-2"><label class="form-label small fw-semibold">Customer *</label><select id="usageCustSelect" class="form-select"></select></div>
+        <div class="mb-2"><label class="form-label small fw-semibold">Billing Month *</label><input type="text" id="usageMonthInput" class="form-control" placeholder="November 2026" required></div>
+        <div class="mb-2"><label class="form-label small fw-semibold">Units (kWh) *</label><input type="number" id="usageUnitsInput" class="form-control" min="1" required></div>
+        <div class="mb-2"><label class="form-label small fw-semibold">Reading Date *</label><input type="date" id="usageDateInput" class="form-control" required></div>
+      </div><div class="modal-footer"><button type="submit" class="btn btn-navy btn-sm">Save Reading</button></div></form>
+    </div></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => AdminApp.init());</script>
+</body>
+</html>
+

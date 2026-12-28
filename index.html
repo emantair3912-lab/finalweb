@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PowerShift ⚡ | Electricity Consumption Management System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-ps sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html" style="color: var(--ps-navy);">
+        <span class="brand-badge"><i class="bi bi-lightning-charge-fill"></i></span>
+        <span>Power<span style="color: var(--ps-green);">Shift</span></span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto fw-semibold">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#calculator">Bill Estimator</a></li>
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+        </ul>
+        <div id="navAuthActions" class="d-flex gap-2"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="py-5 bg-white border-bottom">
+    <div class="container py-3">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <span class="badge rounded-pill px-3 py-2 mb-3" style="background: var(--ps-green-light); color: var(--ps-green);">
+            Smart Utility &amp; Billing Portal
+          </span>
+          <h1 class="display-5 fw-bold mb-3" style="color: var(--ps-navy);">
+            Take Control of Your <span style="color: var(--ps-green);">Electricity</span> Consumption
+          </h1>
+          <p class="lead text-secondary mb-4">
+            Track monthly kWh consumption, calculate transparent electricity bills in <strong>PKR</strong>, simulate digital payments, and reduce household waste.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="dashboard.html" class="btn btn-navy btn-lg"><i class="bi bi-speedometer2"></i> Explore Dashboard</a>
+            <a href="#calculator" class="btn btn-outline-success btn-lg"><i class="bi bi-calculator"></i> Calculate Your Bill</a>
+          </div>
+          <div class="row g-3 pt-3 border-top small text-muted">
+            <div class="col-4"><strong class="fs-5 d-block text-dark">PKR 38.50</strong>Demo Base Rate / kWh</div>
+            <div class="col-4"><strong class="fs-5 d-block text-success">4 Channels</strong>Simulated Checkout</div>
+            <div class="col-4"><strong class="fs-5 d-block text-primary">MongoDB</strong>Express + Mongoose API</div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="ps-card p-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="status-badge status-paid"><i class="bi bi-shield-check"></i> Connected Smart Grid</span>
+              <span class="small text-muted fw-semibold">October 2026</span>
+            </div>
+            <div class="rounded-3 overflow-hidden mb-3 position-relative" style="height: 210px;">
+              <img src="assets/images/hero-energy.jpg" alt="Smart Home Energy Grid" class="w-100 h-100 object-fit-cover">
+              <div class="position-absolute bottom-0 start-0 end-0 p-2 d-flex justify-content-between text-white small" style="background: rgba(18,48,74,0.82);">
+                <span class="font-monospace text-warning">MTR-90241</span>
+                <span class="fw-bold">385.00 kWh</span>
+              </div>
+            </div>
+            <div class="row g-2 text-center">
+              <div class="col-6"><div class="p-2 bg-light rounded border"><div class="small text-muted">Est. Bill</div><strong>₨ 17,634.83</strong></div></div>
+              <div class="col-6"><div class="p-2 bg-light rounded border"><div class="small text-muted">Slab Tier</div><strong class="text-success">301–700 kWh</strong></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Bill Estimator -->
+  <section class="py-5" id="calculator">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold" style="color: var(--ps-navy);">Interactive Electricity Bill Estimator</h2>
+        <p class="text-muted">Adjust monthly units (kWh) or the demo tariff rate to calculate your estimated PKR bill live.</p>
+      </div>
+      <div class="estimator-panel mx-auto" style="max-width: 960px;">
+        <div class="row g-4 align-items-center">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label for="estKwh" class="form-label fw-semibold">Monthly Units Consumed (kWh)</label>
+              <input type="number" id="estKwh" class="form-control form-control-lg fw-bold" value="385" min="0" max="5000">
+            </div>
+            <div class="mb-3">
+              <label for="estRate" class="form-label fw-semibold">Configurable Demo Tariff (PKR / kWh)</label>
+              <input type="number" id="estRate" class="form-control fw-semibold" value="38.50" min="5" max="100" step="0.5">
+            </div>
+            <div>
+              <span class="small text-white-50 d-block mb-1">Classification:</span>
+              <span id="estSlab" class="badge bg-warning text-dark">High Consumption (301–700 kWh)</span>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="estimator-result-box">
+              <div class="small text-white-50 text-uppercase fw-bold">Estimated Total Bill</div>
+              <div class="display-6 fw-bold text-warning my-2" id="estTotal">₨ 0.00</div>
+              <div class="border-top border-white border-opacity-25 pt-2 small">
+                <div class="d-flex justify-content-between mb-1"><span>Energy Charges:</span><strong id="estEnergy">₨ 0.00</strong></div>
+                <div class="d-flex justify-content-between mb-1"><span>Fixed Grid Fee:</span><strong id="estFixed">₨ 250.00</strong></div>
+                <div class="d-flex justify-content-between mb-3"><span>Demo Duty &amp; GST (17%):</span><strong id="estTax">₨ 0.00</strong></div>
+              </div>
+              <a href="auth.html" class="btn btn-accent w-100">Save &amp; Track in Dashboard</a>
+            </div>
+          </div>
+        </div>
+        <div class="mt-3 pt-2 border-top border-white border-opacity-10 small text-white-50">
+          <i class="bi bi-info-circle"></i> Educational demo tariff only. Excludes official DISCO FPA and real-world regulatory adjustments.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Platform Services -->
+  <section class="py-5 bg-white border-top" id="services">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold" style="color: var(--ps-navy);">Platform Features &amp; Services</h2>
+        <p class="text-muted">Everything needed for consumer consumption tracking and utility administration.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="ps-card h-100">
+            <i class="bi bi-graph-up-arrow fs-2 text-primary mb-2 d-block"></i>
+            <h5 class="fw-bold">Consumption &amp; CSV Reports</h5>
+            <p class="small text-muted">Monitor monthly kWh trends with Chart.js graphs, log demo readings, and export clean CSV spreadsheets.</p>
+            <a href="dashboard.html" class="small fw-bold text-decoration-none">Open Dashboard &rarr;</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="ps-card h-100">
+            <i class="bi bi-credit-card-2-front fs-2 text-success mb-2 d-block"></i>
+            <h5 class="fw-bold">Bills &amp; Payment Simulation</h5>
+            <p class="small text-muted">Inspect itemized invoices, pay via Card, EasyPaisa, 1LINK Bank, or Cash, and print verifiable receipts.</p>
+            <a href="bills.html" class="small fw-bold text-decoration-none">Manage Bills &rarr;</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="ps-card h-100">
+            <i class="bi bi-lightbulb fs-2 text-warning mb-2 d-block"></i>
+            <h5 class="fw-bold">Energy Tips &amp; Admin Control</h5>
+            <p class="small text-muted">Bookmark appliance-saving tips or sign in as Administrator to manage consumers, bills, and meter records.</p>
+            <a href="profile.html" class="small fw-bold text-decoration-none">Tips &amp; Profile &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-4 text-white" style="background: var(--ps-navy);">
+    <div class="container">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-6 small">
+          <strong>PowerShift ⚡</strong> — Electricity Consumption Management System<br>
+          <span class="text-white-50">Full-Stack Web Lab Project (HTML5, Bootstrap 5, Chart.js, Node.js, Express, MongoDB).</span>
+        </div>
+        <div class="col-md-6 text-md-end small">
+          <div>Customer: <code>user@powershift.demo</code> / <code>User123!</code></div>
+          <div>Admin: <code>admin@powershift.demo</code> / <code>Admin123!</code></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/customer.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => CustomerApp.initEstimator());</script>
+</body>
+</html>
