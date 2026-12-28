@@ -1,3 +1,4 @@
+# DEPLOYED LINK:https://sparkly-cheesecake-d91583.netlify.app/
 # PowerShift — Electricity Consumption Management System ⚡
 **Full-Stack Web Lab Project (HTML5, Bootstrap 5, Chart.js, Node.js, Express.js, MongoDB & Mongoose)**
 
@@ -73,4 +74,4 @@ power-shift-consumption/
 - **Customer**: `user@powershift.demo` / `User123!`
 - **Administrator**: `admin@powershift.demo` / `Admin123!`
 
-  DEPLOYED LINK :https://sparkly-cheesecake-d91583.netlify.app/
+  
